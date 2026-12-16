@@ -1,0 +1,30 @@
+pipeline { // Inicio del pipeline
+    agent any
+
+    environment {
+        APP_NAME = "mi_aplicacion"
+        ENV = "desarrollo"
+    }
+
+    stages {
+        stage('Despliegue') {
+            steps {
+                script {
+                    if (env.APP_NAME == "mi_aplicacion") {
+                        echo "Desplegando"
+                    } else {
+                        echo "error"
+                    }
+                }
+            }
+        }
+
+        stage('Crear un archivo') {
+            steps {
+                script {
+                    writeFile file: "archivo.txt", text: "Hola Mundo!"
+                }
+            }
+        }
+    }
+}
